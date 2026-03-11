@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Consultor de Cédula</title>
+
+<style>
+
+body{
+    background-color:#ffd6e7;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align:center;
+}
+
+.container{
+    margin-top:120px;
+    background:white;
+    width:400px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#444;
+}
+
+input{
+    padding:10px;
+    width:80%;
+    margin-top:10px;
+    font-size:16px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    font-size:16px;
+    background:#ff7eb3;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#ff4f9a;
+}
+
+#resultado{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+footer{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#fff;
+    padding:10px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bienvenido al consultor de cédulas</h1>
+
+<p>Ingrese su número de cédula</p>
+
+<input type="text" id="cedula" placeholder="Ej: 00112345678">
+
+<br>
+
+<button onclick="validarCedula()">Validar</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<footer>
+Gracia Mosquea
+</footer>
+
+<script>
+
+function validarCedula(){
+
+let cedula = document.getElementById("cedula").value;
+
+cedula = cedula.replace(/-/g,"");
+
+if(cedula.length != 11){
+document.getElementById("resultado").innerHTML="CÉDULA INCORRECTA";
+return;
+}
+
+let suma = 0;
+let alternar = false;
+
+for(let i = cedula.length -1; i>=0; i--){
+
+let digito = parseInt(cedula[i]);
+
+if(alternar){
+digito = digito * 2;
+if(digito > 9){
+digito = digito - 9;
+}
+}
+
+suma += digito;
+alternar = !alternar;
+
+}
+
+if(suma % 10 == 0){
+document.getElementById("resultado").innerHTML="CÉDULA ES CORRECTA";
+}else{
+document.getElementById("resultado").innerHTML="CÉDULA ES INCORRECTA";
+}
+
+}
+
+</script>
+
+</body>
+</html>
